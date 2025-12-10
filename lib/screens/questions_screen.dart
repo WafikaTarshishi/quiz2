@@ -3,13 +3,14 @@ import '../data/questions.dart';
 import '../widgets/question_item.dart';
 
 class QuestionsScreen extends StatelessWidget {
-  const QuestionsScreen({super.key, required this.onSelectAnswer});
-
+  const QuestionsScreen({super.key, required this.onSelectAnswer , required this.onSubmit});
+  final void Function() onSubmit;
   final Function onSelectAnswer;
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
+    return Container(
+      padding: EdgeInsets.all(20),
       width: double.infinity,
       child: Column(
         children: [
@@ -27,6 +28,7 @@ class QuestionsScreen extends StatelessWidget {
           }),
 
           const SizedBox(height: 20),
+          ElevatedButton(onPressed: onSubmit, child: Text("go to result"))
         ],
       ),
     );
